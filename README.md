@@ -1,34 +1,76 @@
 # CHD Risk Prediction — Framingham Heart Study
-**Built in Python** | Binary Classification · Feature Engineering on Clinical Data
+
+A machine learning classification project exploring 10-year coronary heart disease (CHD) risk using clinical and lifestyle data from the Framingham Heart Study.
+
+> **Key finding:** A model with 85.6% accuracy achieved only 5% recall on the at-risk class. After tuning a Decision Tree for recall and addressing class imbalance, recall increased to 74% — while overall accuracy dropped to 62%.
+
+---
 
 ## Project Overview
-Built and compared machine learning models to predict 10-Year Coronary Heart Disease 
-(CHD) risk using real clinical data from the Framingham Heart Study.
 
-## Tools Used
-Python, Pandas, Matplotlib, Seaborn, Scikit-learn
+The goal of this project was to build a binary classification model to predict whether a patient is at risk of developing coronary heart disease within 10 years.
 
-## Process
-- **EDA**: Explored relationships between CHD risk and age, blood pressure, cholesterol, 
-  smoking, and gender across 4,240 patient records
-- **Data Cleaning**: Handled missing values (median/mode imputation) and corrected 
-  data types for categorical features
-- **Feature Engineering**: Created new features including **pulse pressure** 
-  (systolic − diastolic BP), **smoker intensity**, a composite **cardiovascular risk 
-  score**, and age groupings
-- **Modeling**: Built and compared **Logistic Regression** and **Decision Tree** 
-  models, using `class_weight='balanced'` to address class imbalance
-- **Evaluation**: Assessed models using confusion matrices and classification 
-  reports, prioritizing recall on the at-risk class over raw accuracy
+The project focused not only on overall accuracy, but on understanding **which evaluation metric actually matters when the target classes are imbalanced**.
 
-## Key Insight
-Logistic Regression achieved good overall accuracy but missed most actual heart 
-disease cases due to class imbalance. The Decision Tree model, with balanced class 
-weights, improved detection of at-risk patients — a deliberate trade-off favoring 
-catching real risk cases over minimizing false alarms, which matters more in a 
-clinical context.
+The dataset contains:
 
-## Limitations
-Dataset is imbalanced and limited to the features collected in the original study; 
-results are based on a single dataset and would benefit from validation on 
-additional data.
+- **4,240 patient records**
+- **15 original clinical and lifestyle features**
+- Approximately **85% no-risk / 15% at-risk** cases
+
+Because the at-risk class is much smaller, accuracy alone can give a misleading impression of model performance.
+
+---
+
+## Tools & Technologies
+
+- Python
+- Pandas
+- NumPy
+- Matplotlib
+- Seaborn
+- Scikit-learn
+
+---
+
+## Project Workflow
+
+### 1. Exploratory Data Analysis
+
+Explored relationships between 10-year CHD risk and:
+
+- Age
+- Systolic and diastolic blood pressure
+- Cholesterol
+- Glucose
+- BMI
+- Smoking
+- Other clinical and demographic variables
+
+Some of the strongest relationships observed were with **age** and **systolic blood pressure**.
+
+Systolic and diastolic blood pressure were also highly correlated (**0.78**), which motivated the creation of pulse pressure as an engineered feature.
+
+---
+
+### 2. Data Cleaning
+
+The dataset was cleaned by:
+
+- Handling missing values across relevant features using median/mode imputation
+- Correcting data types for categorical variables
+- Retaining the full dataset rather than removing records unnecessarily
+- Capping selected outliers using the **IQR method**
+
+The dataset remained at **4,240 records** after cleaning and feature engineering.
+
+---
+
+### 3. Feature Engineering
+
+Three main features were engineered:
+
+#### Pulse Pressure
+
+```text
+pulse_pressure = sysBP - diaBP
